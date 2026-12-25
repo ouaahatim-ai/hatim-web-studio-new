@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Hatim Web Studio — création de sites web modernes et professionnels pour les entreprises, commerces et indépendants au Maroc.">
+  <title>Hatim Web Studio | Création de sites web</title>
+  <style>
+    :root{
+      --bg:#101010; --panel:#191919; --panel2:#202020; --gold:#c9a45c;
+      --gold2:#e4c783; --cream:#f7f3ea; --muted:#b8b3a8; --line:rgba(201,164,92,.24);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{border-bottom:1px solid var(--line);background:rgba(16,16,16,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+    .links{display:flex;align-items:center;gap:26px;color:#ddd;font-size:14px}
+    .links a:hover{color:var(--gold2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:8px;background:var(--gold);color:#17130b;font-weight:800;border:1px solid var(--gold);transition:.2s;cursor:pointer}
+    .btn:hover{background:var(--gold2);transform:translateY(-2px)}
+    .btn.outline{background:transparent;color:var(--gold2)}
+    .btn.outline:hover{background:rgba(201,164,92,.1)}
+    .hero{padding:92px 0 82px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(201,164,92,.13);border-radius:50%;right:-170px;top:-130px;box-shadow:0 0 0 45px rgba(201,164,92,.025),0 0 0 90px rgba(201,164,92,.02);pointer-events:none}
+    .eyebrow{color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:3px;font-weight:800}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.05;letter-spacing:-2.5px;margin:18px 0 22px;max-width:790px}
+    h1 span,.gold{color:var(--gold2)}
+    .lead{color:#c5c0b6;font-size:18px;max-width:650px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .hero-note{margin-top:40px;color:var(--muted);font-size:13px}
+    .hero-note b{color:var(--gold2)}
+    section{padding:76px 0}
+    .section-head{max-width:680px;margin-bottom:34px}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.12;margin:10px 0 14px;letter-spacing:-1px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:linear-gradient(145deg,#1d1d1d,#151515);border:1px solid var(--line);border-radius:14px;padding:24px}
+    .card .icon{width:42px;height:42px;border-radius:10px;background:rgba(201,164,92,.12);display:grid;place-items:center;color:var(--gold2);font-size:20px;margin-bottom:18px}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .feature-list{display:grid;gap:14px;margin-top:24px}
+    .feature{display:flex;gap:12px;align-items:flex-start;color:#ded9cf}
+    .check{color:var(--gold2);font-weight:900}
+    .about-panel{min-height:310px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 75% 25%,rgba(201,164,92,.18),transparent 36%),linear-gradient(135deg,#202020,#131313);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+    .monogram{font-size:100px;line-height:1;font-weight:900;letter-spacing:-8px;color:rgba(201,164,92,.82)}
+    .about-panel strong{font-size:22px;max-width:300px}
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price-card{position:relative;background:#191919;border:1px solid var(--line);border-radius:16px;padding:28px}
+    .price-card.featured{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,164,92,.15)}
+    .tag{display:inline-block;border:1px solid var(--line);color:var(--gold2);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+    .price{font-size:38px;font-weight:900;margin:16px 0 2px;color:var(--gold2)}
+    .price small{font-size:13px;color:var(--muted);font-weight:500}
+    .price-card ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;color:#d2cdc3;font-size:14px}
+    .price-card li:before{content:"✓";color:var(--gold2);font-weight:900;margin-right:9px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step-num{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:2px}
+    .contact{background:linear-gradient(135deg,#1d1a14,#151515);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+    form{display:grid;gap:12px}
+    input,select,textarea{width:100%;background:#111;color:var(--cream);border:1px solid #4b4130;border-radius:8px;padding:13px 14px;font:inherit}
+    textarea{min-height:110px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,164,92,.35);border-color:var(--gold)}
+    .small{font-size:12px;color:var(--muted)}
+    footer{padding:28px 0;color:var(--muted);font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .mobile-menu{display:none}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.pricing{grid-template-columns:1fr}.about,.contact-box{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+    @media(max-width:620px){
+      .wrap{width:min(var(--max),calc(100% - 28px))}
+      nav{min-height:68px}.links{display:none}.nav-cta{padding:10px 12px;font-size:13px}
+      .hero{padding:70px 0 60px}h1{letter-spacing:-1.5px}
+      section{padding:58px 0}.grid{grid-template-columns:1fr}
+      .about-panel{min-height:250px}.monogram{font-size:76px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav aria-label="Navigation principale">
+        <a class="brand" href="#accueil">
+          <span class="brand-mark">H</span>
+          <span>Hatim Web Studio<small>Digital • Design • Web</small></span>
+        </a>
+        <div class="links">
+          <a href="#services">Services</a><a href="#apropos">À propos</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a>
+        </div>
+        <a class="btn nav-cta" href="#contact">Parler de mon projet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap">
+        <div class="eyebrow">Votre présence digitale, avec élégance</div>
+        <h1>Des sites web qui donnent à votre activité <span>une image professionnelle.</span></h1>
+        <p class="lead">Nous créons des sites modernes, clairs et adaptés aux mobiles pour présenter votre entreprise, attirer l’attention et faciliter le contact avec vos clients.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Démarrer un projet</a>
+          <a class="btn outline" href="#services">Découvrir les services</a>
+        </div>
+        <div class="hero-note">Design soigné <b>•</b> Navigation simple <b>•</b> Adapté aux mobiles</div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Nos services</div>
+          <h2>Une solution web adaptée à votre <span class="gold">activité.</span></h2>
+          <p>Une présence en ligne simple et professionnelle, pensée selon vos besoins et votre secteur.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">▤</div><h3>Restaurants & cafés</h3><p>Présentez votre menu, vos horaires, votre adresse et vos moyens de contact.</p></article>
+          <article class="card"><div class="icon">◇</div><h3>Magasins & commerces</h3><p>Mettez en valeur vos produits, vos services et les informations utiles.</p></article>
+          <article class="card"><div class="icon">✦</div><h3>Salons & indépendants</h3><p>Montrez votre savoir-faire, vos prestations et vos réalisations.</p></article>
+          <article class="card"><div class="icon">⌂</div><h3>Écoles & associations</h3><p>Partagez vos informations, actualités, programmes et coordonnées.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="wrap about">
+        <div>
+          <div class="eyebrow">À propos</div>
+          <h2>Le digital mérite une image à la hauteur de votre <span class="gold">ambition.</span></h2>
+          <p class="muted">Hatim Web Studio accompagne les petites entreprises, commerces et professionnels dans la création de leur présence en ligne. Chaque projet est conçu pour être lisible, élégant et facile à utiliser.</p>
+          <div class="feature-list">
+            <div class="feature"><span class="check">✓</span><span>Un design adapté à votre identité.</span></div>
+            <div class="feature"><span class="check">✓</span><span>Une expérience confortable sur téléphone et ordinateur.</span></div>
+            <div class="feature"><span class="check">✓</span><span>Des informations organisées pour vos visiteurs.</span></div>
+          </div>
+        </div>
+        <div class="about-panel">
+          <div class="eyebrow">HATIM WEB STUDIO</div>
+          <div class="monogram">H.</div>
+          <strong>Créer une présence en ligne qui inspire confiance.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="tarifs">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Offres indicatives</div>
+          <h2>Des formules simples et <span class="gold">transparentes.</span></h2>
+          <p>Les tarifs ci-dessous sont des exemples de départ. Le prix final dépend du contenu, des fonctionnalités et du travail demandé.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card">
+            <span class="tag">Essentiel</span><div class="price">799 DH</div><div class="muted">Pour présenter votre activité.</div>
+            <ul><li>Site vitrine simple</li><li>Présentation de l'activité</li><li>Coordonnées et contact</li><li>Adaptation mobile</li></ul>
+            <a class="btn outline" href="#contact">Demander un devis</a>
+          </article>
+          <article class="price-card featured">
+            <span class="tag">Le plus complet</span><div class="price">1 499 DH</div><div class="muted">Pour une présence plus détaillée.</div>
+            <ul><li>Plusieurs sections dédiées</li><li>Galerie ou présentation des services</li><li>Liens de contact</li><li>Adaptation mobile</li></ul>
+            <a class="btn" href="#contact">Demander un devis</a>
+          </article>
+          <article class="price-card">
+            <span class="tag">Sur mesure</span><div class="price">2 499 DH</div><div class="muted">Pour un projet personnalisé.</div>
+            <ul><li>Structure personnalisée</li><li>Sections selon vos besoins</li><li>Design approfondi</li><li>Échange et ajustements définis au devis</li></ul>
+            <a class="btn outline" href="#contact">Demander un devis</a>
+          </article>
+        </div>
+        <p class="small" style="margin-top:18px">Nom de domaine, hébergement, outils payants et fonctionnalités externes éventuelles : à préciser dans le devis avant tout engagement.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Notre méthode</div><h2>Un projet clair, en <span class="gold">trois étapes.</span></h2></div>
+        <div class="steps">
+          <article class="card"><div class="step-num">01 — ÉCHANGE</div><h3>Comprendre votre besoin</h3><p>Nous définissons votre activité, vos objectifs et les informations à présenter.</p></article>
+          <article class="card"><div class="step-num">02 — CRÉATION</div><h3>Concevoir votre site</h3><p>La structure et le design sont préparés selon le contenu et le devis validé.</p></article>
+          <article class="card"><div class="step-num">03 — MISE EN LIGNE</div><h3>Vérifier et publier</h3><p>Après validation, le site est préparé pour sa mise en ligne selon la solution choisie.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-box">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2>Parlons de votre <span class="gold">projet.</span></h2>
+          <p class="muted">Décrivez brièvement votre activité et le type de site que vous souhaitez. Nous pourrons ensuite préparer une proposition adaptée.</p>
+          <p><strong class="gold">Hatim Web Studio</strong><br><span class="muted">Création de sites web • Maroc</span></p>
+          <p class="small">Le paiement et les modalités du projet sont convenus à l'avance et indiqués dans le devis.</p>
+        </div>
+        <form id="contactForm">
+          <input id="name" name="name" placeholder="Votre nom" required>
+          <input id="business" name="business" placeholder="Nom de votre entreprise (facultatif)">
+          <select id="type" name="type" required>
+            <option value="">Type de site souhaité</option><option>Restaurant ou café</option><option>Magasin ou commerce</option><option>Salon ou indépendant</option><option>École ou association</option><option>Autre projet</option>
+          </select>
+          <textarea id="message" name="message" placeholder="Parlez-nous de votre projet..." required></textarea>
+          <button class="btn" type="submit">Préparer ma demande</button>
+          <div class="small" id="formStatus">Le formulaire prépare un message à copier. Aucun renseignement n'est envoyé automatiquement.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Hatim Web Studio. Tous droits réservés.</span>
+      <span>Un design sobre. Une présence professionnelle.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = [
+        'Demande de projet — Hatim Web Studio',
+        'Nom : ' + document.getElementById('name').value,
+        'Entreprise : ' + document.getElementById('business').value,
+        'Type de site : ' + document.getElementById('type').value,
+        'Projet : ' + document.getElementById('message').value
+      ].join('\\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data).then(() => {
+          document.getElementById('formStatus').textContent = 'Votre demande a été copiée. Vous pouvez la coller dans votre application de messagerie.';
+        }).catch(() => {
+          document.getElementById('formStatus').textContent = data;
+        });
+      } else {
+        document.getElementById('formStatus').textContent = data;
+      }
+    });
+  </script>
+</body>
+</html>

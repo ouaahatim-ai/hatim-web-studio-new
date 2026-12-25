@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hatim Web Studio crée des sites web modernes et professionnels pour les entreprises au Maroc.">
+  <meta name="theme-color" content="#080d18">
+  <title>Hatim Web Studio — Créons votre présence en ligne</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #101a2b;
+      --panel-2: #0c1422;
+      --blue: #3288ff;
+      --cyan: #45d5ff;
+      --text: #f4f7ff;
+      --muted: #a8b4c8;
+      --line: rgba(255,255,255,.10);
+      --radius: 20px;
+      --max: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(8,13,24,.86); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.4px; }
+    .logo-mark {
+      width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg,var(--blue),var(--cyan)); color: #06101e; font-weight: 950;
+      box-shadow: 0 8px 28px rgba(50,136,255,.25);
+    }
+    .logo span:last-child { font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 12px; padding: 12px 18px;
+      font-weight: 750; font-size: 14px; cursor: pointer; transition: .2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg,var(--blue),#1768dc); color: white; box-shadow: 0 10px 28px rgba(30,110,230,.22); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(30,110,230,.32); }
+    .btn-outline { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-outline:hover { border-color: rgba(69,213,255,.55); background: rgba(69,213,255,.06); }
+    .menu-btn { display: none; border: 1px solid var(--line); color: white; background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    .hero {
+      position: relative; overflow: hidden; padding: 105px 0 92px;
+      background: radial-gradient(ellipse at 78% 20%, rgba(36,116,235,.22), transparent 38%),
+                  radial-gradient(ellipse at 5% 90%, rgba(35,192,255,.10), transparent 35%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 55px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(69,213,255,.25);
+      background: rgba(69,213,255,.07); color: #91e5ff; padding: 7px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; background: #45d5ff; border-radius: 50%; box-shadow: 0 0 12px #45d5ff; }
+    h1 { font-size: clamp(42px,6vw,69px); line-height: 1.06; letter-spacing: -2.8px; margin: 22px 0; max-width: 720px; }
+    .gradient-text { background: linear-gradient(90deg,#4b9bff,#55dcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); font-size: 17px; max-width: 590px; margin-bottom: 29px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 32px; color: #c0cad9; font-size: 13px; }
+    .trust span { display: inline-flex; align-items: center; gap: 7px; }
+    .check { color: #5bd8ff; font-weight: 900; }
+    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .glow { position: absolute; width: 310px; height: 310px; border-radius: 50%; background: #1768dc; filter: blur(100px); opacity: .28; }
+    .browser {
+      width: min(100%, 455px); position: relative; border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(145deg,rgba(21,35,57,.96),rgba(9,17,30,.98));
+      border-radius: 18px; padding: 13px; box-shadow: 0 35px 90px rgba(0,0,0,.48); transform: rotate(2deg);
+    }
+    .browser-top { display: flex; align-items: center; gap: 6px; padding: 5px 5px 13px; border-bottom: 1px solid var(--line); }
+    .browser-top i { width: 7px; height: 7px; border-radius: 50%; background: #52627a; }
+    .address { margin-left: 9px; background: rgba(255,255,255,.06); border-radius: 6px; padding: 4px 10px; color: #90a2bb; font-size: 10px; flex: 1; }
+    .mock-site { padding: 23px 17px 17px; }
+    .mock-nav { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #b9c8dc; }
+    .mock-logo { color: white; font-weight: 900; font-size: 12px; }
+    .mock-hero { margin-top: 29px; padding: 20px 15px; border-radius: 13px; background: radial-gradient(circle at 80% 20%,rgba(50,136,255,.42),transparent 45%),#101e34; }
+    .mock-tag { color: #6bdcff; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; }
+    .mock-title { font-size: 25px; font-weight: 850; line-height: 1.1; margin: 10px 0; max-width: 230px; }
+    .mock-line { width: 85%; height: 5px; background: #40516a; border-radius: 10px; margin: 7px 0; }
+    .mock-line.short { width: 55%; }
+    .mock-cta { display: inline-block; margin-top: 13px; background: #3288ff; padding: 7px 11px; border-radius: 6px; font-size: 8px; font-weight: 800; }
+    .mock-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 12px; }
+    .mock-card { height: 66px; border: 1px solid var(--line); background: rgba(255,255,255,.035); border-radius: 8px; padding: 9px; }
+    .mock-icon { width: 17px; height: 17px; border-radius: 5px; background: rgba(50,136,255,.35); margin-bottom: 8px; }
+    .mock-card b { display: block; width: 75%; height: 4px; background: #8799b2; border-radius: 8px; }
+    .float-chip { position: absolute; right: -9px; bottom: 35px; background: #111d30; border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; box-shadow: 0 15px 35px rgba(0,0,0,.3); font-size: 12px; }
+    .float-chip strong { display: block; font-size: 17px; color: #70dfff; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .kicker { color: #64cfff; font-size: 12px; text-transform: uppercase; letter-spacing: 1.6px; font-weight: 850; }
+    h2 { font-size: clamp(30px,4vw,43px); letter-spacing: -1.3px; line-height: 1.15; margin: 12px 0; }
+    .section-head p, .muted { color: var(--muted); }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .service-card, .price-card, .project-card, .contact-card {
+      border: 1px solid var(--line); background: linear-gradient(145deg,rgba(17,29,48,.92),rgba(12,20,34,.95));
+      border-radius: var(--radius);
+    }
+    .service-card { padding: 25px; transition: .22s; }
+    .service-card:hover, .project-card:hover { transform: translateY(-5px); border-color: rgba(69,213,255,.35); }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: rgba(50,136,255,.14); color: #70caff; font-size: 22px; margin-bottom: 18px; }
+    .service-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 14px; }
+    .work-section { background: #0a111e; border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
+    .projects { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .project-card { overflow: hidden; transition: .22s; }
+    .project-preview { min-height: 185px; padding: 17px; display: flex; align-items: end; position: relative; overflow: hidden; }
+    .project-preview::before { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; filter: blur(2px); right: -55px; top: -65px; background: rgba(255,255,255,.12); }
+    .restaurant { background: linear-gradient(135deg,#57331f,#d18a48); }
+    .shop { background: linear-gradient(135deg,#172b4b,#438bd6); }
+    .salon { background: linear-gradient(135deg,#35243f,#a76c9a); }
+    .preview-window { position: relative; width: 100%; background: rgba(8,13,24,.83); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 12px; box-shadow: 0 12px 25px rgba(0,0,0,.2); }
+    .preview-window small { color: #a8c4e8; font-size: 8px; }
+    .preview-window strong { display: block; font-size: 19px; line-height: 1.1; margin: 8px 0; }
+    .preview-window span { display: block; width: 70%; height: 4px; border-radius: 5px; background: rgba(255,255,255,.3); margin: 5px 0; }
+    .project-info { padding: 18px; }
+    .project-info h3 { font-size: 17px; margin-bottom: 5px; }
+    .project-info p { color: var(--muted); font-size: 13px; }
+    .demo-note { text-align: center; color: #8998ad; font-size: 12px; margin-top: 20px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; align-items: stretch; }
+    .price-card { padding: 26px; position: relative; }
+    .price-card.featured { border-color: rgba(69,213,255,.55); box-shadow: 0 15px 45px rgba(30,110,230,.12); }
+    .popular { position: absolute; top: 15px; right: 15px; color: #7cddff; background: rgba(69,213,255,.1); border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; }
+    .price-card h3 { font-size: 18px; }
+    .price { font-size: 33px; font-weight: 900; letter-spacing: -1px; margin: 13px 0 2px; }
+    .price small { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    .price-desc { color: var(--muted); font-size: 13px; min-height: 43px; }
+    .features { list-style: none; margin: 22px 0; display: grid; gap: 10px; color: #d1d9e6; font-size: 13px; }
+    .features li::before { content: "✓"; color: #61d8ff; font-weight: 900; margin-right: 9px; }
+    .price-card .btn { width: 100%; }
+    .pricing-note { text-align: center; margin-top: 20px; color: var(--muted); font-size: 12px; }
+
+    .payment-section { background: #0a111e; border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
+    .payment-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .payment-card { border: 1px solid var(--line); background: linear-gradient(145deg,rgba(17,29,48,.92),rgba(12,20,34,.95)); border-radius: var(--radius); padding: 24px; }
+    .payment-card h3 { font-size: 17px; margin: 12px 0 7px; }
+    .payment-card p { color: var(--muted); font-size: 14px; }
+    .payment-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(50,136,255,.14); color: #70caff; font-size: 22px; }
+    .payment-steps { margin-top: 22px; border: 1px solid rgba(69,213,255,.22); background: rgba(69,213,255,.045); border-radius: 16px; padding: 22px; }
+    .payment-steps ol { padding-left: 21px; color: #d1d9e6; display: grid; gap: 9px; font-size: 14px; }
+    .payment-note { color: #a8b4c8; font-size: 12px; margin-top: 15px; }
+    .about { background: radial-gradient(ellipse at 90% 50%,rgba(30,110,230,.12),transparent 42%),#0a111e; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .about-panel { border: 1px solid var(--line); background: linear-gradient(145deg,#12243d,#0c1525); border-radius: 22px; padding: 30px; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }
+    .big-mark { font-size: 65px; font-weight: 950; letter-spacing: -6px; color: #5aaaff; line-height: 1; }
+    .about-panel p { color: #c3d0e2; max-width: 270px; }
+    .about-copy p { color: var(--muted); margin: 14px 0 22px; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .about-points div { padding: 13px; border: 1px solid var(--line); border-radius: 12px; color: #dbe5f4; font-size: 13px; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; }
+    .contact-card { padding: 28px; }
+    .contact-card h3 { font-size: 20px; margin-bottom: 9px; }
+    .contact-card p { color: var(--muted); font-size: 14px; }
+    .contact-method { display: flex; gap: 13px; align-items: center; margin-top: 22px; }
+    .contact-method .service-icon { margin: 0; flex-shrink: 0; }
+    .contact-method small { display: block; color: var(--muted); }
+    form { display: grid; gap: 13px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; color: #c8d3e3; font-size: 12px; margin-bottom: 6px; }
+    input, textarea, select { width: 100%; color: white; background: #091321; border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: #3288ff; }
+    textarea { min-height: 105px; resize: vertical; }
+    select option { background: #101a2b; }
+    .form-hint { font-size: 11px !important; margin-top: -3px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #8998ad; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; }
+    .whatsapp-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 56px; height: 56px;
+      border-radius: 50%; display: grid; place-items: center; color: white; background: #1ebd67;
+      box-shadow: 0 10px 30px rgba(30,189,103,.3); font-size: 25px; transition: .2s;
+    }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 75px; }
+      .visual { min-height: 340px; }
+      .services-grid, .projects, .pricing-grid, .payment-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 30px,var(--max)); }
+      nav { min-height: 68px; }
+      .menu-btn { display: inline-block; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: #0b1321; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { width: 100%; }
+      .nav-cta { display: none; }
+      .hero { padding: 65px 0 55px; }
+      h1 { letter-spacing: -1.8px; }
+      .hero-copy { font-size: 15px; }
+      .visual { min-height: 285px; }
+      .float-chip { right: 0; bottom: 8px; }
+      section { padding: 65px 0; }
+      .services-grid, .projects, .pricing-grid, .payment-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-points { grid-template-columns: 1fr 1fr; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="logo" href="#accueil" aria-label="Hatim Web Studio, accueil">
+        <span class="logo-mark">H</span><span>Hatim <span class="gradient-text">Web Studio</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#tarifs">Tarifs</a><a href="#paiement">Paiement</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/212772927914?text=Bonjour%20Hatim%20Web%20Studio%2C%20je%20souhaite%20cr%C3%A9er%20un%20site%20web." target="_blank" rel="noopener">Parler de mon projet ↗</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Studio web indépendant · Maroc</div>
+          <h1>Votre activité mérite un <span class="gradient-text">site web remarquable.</span></h1>
+          <p class="hero-copy">Nous créons des sites web modernes, rapides et adaptés aux mobiles pour aider les entreprises, commerces et professionnels à développer leur présence en ligne.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Démarrer mon projet →</a>
+            <a class="btn btn-outline" href="#realisations">Voir les exemples</a>
+          </div>
+          <div class="trust">
+            <span><b class="check">✓</b> Design moderne</span>
+            <span><b class="check">✓</b> Adapté au mobile</span>
+            <span><b class="check">✓</b> Accompagnement direct</span>
+          </div>
+        </div>
+        <div class="visual" aria-label="Aperçu illustratif d'un site web">
+          <div class="glow"></div>
+          <div class="browser">
+            <div class="browser-top"><i></i><i></i><i></i><div class="address">votre-entreprise.ma</div></div>
+            <div class="mock-site">
+              <div class="mock-nav"><span class="mock-logo">VOTRE MARQUE.</span><span>Accueil　 Services　 Contact</span></div>
+              <div class="mock-hero">
+                <div class="mock-tag">BIENVENUE CHEZ VOUS</div>
+                <div class="mock-title">Faites bonne impression en ligne.</div>
+                <div class="mock-line"></div><div class="mock-line short"></div>
+                <span class="mock-cta">Découvrir nos services ↗</span>
+              </div>
+              <div class="mock-cards"><div class="mock-card"><div class="mock-icon"></div><b></b></div><div class="mock-card"><div class="mock-icon"></div><b></b></div><div class="mock-card"><div class="mock-icon"></div><b></b></div></div>
+            </div>
+          </div>
+          <div class="float-chip"><strong>100% responsive</strong>Sur mobile et ordinateur</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Ce que nous faisons</div><h2>Des solutions web pour votre activité</h2><p>Un site clair et professionnel pour présenter vos services, rassurer vos clients et faciliter les prises de contact.</p></div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">🍽</div><h3>Restaurants & cafés</h3><p>Menu, galerie de photos, horaires, localisation et réservation ou contact WhatsApp.</p></article>
+          <article class="service-card"><div class="service-icon">🛍</div><h3>Magasins & boutiques</h3><p>Présentez vos produits, vos nouveautés, vos coordonnées et vos informations pratiques.</p></article>
+          <article class="service-card"><div class="service-icon">✂</div><h3>Salons & beauté</h3><p>Une vitrine élégante pour vos prestations, vos tarifs, vos réalisations et vos rendez-vous.</p></article>
+          <article class="service-card"><div class="service-icon">🎓</div><h3>Écoles & formations</h3><p>Présentez votre établissement, vos programmes, vos actualités et les inscriptions.</p></article>
+          <article class="service-card"><div class="service-icon">🏢</div><h3>Entreprises</h3><p>Un site vitrine pour expliquer votre activité, vos services et vos points forts.</p></article>
+          <article class="service-card"><div class="service-icon">✨</div><h3>Sites sur mesure</h3><p>Une solution personnalisée selon votre idée, vos besoins et votre identité visuelle.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="realisations">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Quelques idées</div><h2>Des exemples de projets</h2><p>Voici des concepts de présentation pour différents secteurs. Ils servent de démonstrations visuelles.</p></div>
+        <div class="projects">
+          <article class="project-card"><div class="project-preview restaurant"><div class="preview-window"><small>RESTAURANT · CUISINE MAROCAINE</small><strong>Le goût de l'authentique.</strong><span></span><span style="width:48%"></span></div></div><div class="project-info"><h3>Restaurant & café</h3><p>Menu, galerie, horaires et réservation.</p></div></article>
+          <article class="project-card"><div class="project-preview shop"><div class="preview-window"><small>BOUTIQUE · COLLECTION</small><strong>Découvrez votre style.</strong><span></span><span style="width:48%"></span></div></div><div class="project-info"><h3>Boutique moderne</h3><p>Catalogue, nouveautés et contact.</p></div></article>
+          <article class="project-card"><div class="project-preview salon"><div class="preview-window"><small>BEAUTÉ · BIEN-ÊTRE</small><strong>Votre moment, votre style.</strong><span></span><span style="width:48%"></span></div></div><div class="project-info"><h3>Salon de beauté</h3><p>Prestations, tarifs et rendez-vous.</p></div></article>
+        </div>
+        <p class="demo-note">Les aperçus ci-dessus sont des concepts de démonstration, pas des sites clients déjà réalisés.</p>
+      </div>
+    </section>
+
+    <section id="tarifs">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Offres indicatives</div><h2>Choisissez votre formule</h2><p>Des bases simples pour commencer. Le prix final dépend des pages, du contenu et des fonctionnalités demandées.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><h3>Essentiel</h3><div class="price">À partir de 700 <small>DH</small></div><p class="price-desc">Pour présenter simplement votre activité.</p><ul class="features"><li>Site vitrine simple</li><li>Design adapté au mobile</li><li>Présentation des services</li><li>Coordonnées et WhatsApp</li><li>Une série de corrections</li></ul><a class="btn btn-outline" href="#contact" data-plan="Essentiel">Choisir cette offre</a></article>
+          <article class="price-card featured"><span class="popular">Populaire</span><h3>Professionnel</h3><div class="price">À partir de 1 500 <small>DH</small></div><p class="price-desc">Pour une présence en ligne plus complète.</p><ul class="features"><li>Jusqu'à 5 sections ou pages</li><li>Design personnalisé</li><li>Galerie ou portfolio</li><li>Formulaire de contact</li><li>Optimisation de base</li></ul><a class="btn btn-primary" href="#contact" data-plan="Professionnel">Choisir cette offre</a></article>
+          <article class="price-card"><h3>Sur mesure</h3><div class="price">Sur devis</div><p class="price-desc">Pour des besoins et fonctionnalités spécifiques.</p><ul class="features"><li>Fonctionnalités personnalisées</li><li>Pages selon le projet</li><li>Accompagnement dédié</li><li>Évaluation des besoins</li><li>Devis avant démarrage</li></ul><a class="btn btn-outline" href="#contact" data-plan="Sur mesure">Demander un devis</a></article>
+        </div>
+        <p class="pricing-note">Prix indicatifs à confirmer avec le client. Nom de domaine, hébergement, maintenance et services tiers peuvent être facturés séparément.</p>
+      </div>
+    </section>
+
+
+    <section class="payment-section" id="paiement">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Paiement simple et transparent</div>
+          <h2>Comment régler votre projet ?</h2>
+          <p>Pour le moment, Hatim Web Studio accepte les paiements en espèces (DH), en main propre et sur rendez-vous.</p>
+        </div>
+        <div class="payment-grid">
+          <article class="payment-card">
+            <div class="payment-icon">💵</div>
+            <h3>Paiement en espèces</h3>
+            <p>Le règlement se fait en dirhams marocains (DH), lors d'un rendez-vous convenu à l'avance. Aucun paiement en ligne n'est proposé sur ce site.</p>
+          </article>
+          <article class="payment-card">
+            <div class="payment-icon">🧾</div>
+            <h3>Un accord écrit</h3>
+            <p>Avant de commencer, vous recevez un récapitulatif du projet, du prix, des délais prévus et des modalités de paiement. Le montant reçu est confirmé par écrit.</p>
+          </article>
+          <article class="payment-card">
+            <div class="payment-icon">🤝</div>
+            <h3>Un paiement en deux étapes</h3>
+            <p>Un acompte est convenu avant le démarrage. Le solde est réglé après présentation et validation du site, avant sa livraison finale.</p>
+          </article>
+        </div>
+        <div class="payment-steps">
+          <h3 style="margin-bottom:12px">Les étapes du paiement</h3>
+          <ol>
+            <li>Nous discutons de votre besoin sur WhatsApp et préparons un devis.</li>
+            <li>Vous acceptez le devis et versez l'acompte convenu en espèces.</li>
+            <li>Nous réalisons le site et vous présentons une version de démonstration.</li>
+            <li>Après validation, vous réglez le solde en espèces avant la livraison finale.</li>
+          </ol>
+          <p class="payment-note">Important : le paiement en espèces nécessite une rencontre en personne. Pour les clients situés dans une autre ville, les possibilités de rendez-vous et les modalités doivent être convenues avant le début du projet. Ne remettez jamais d'argent à une personne non confirmée par Hatim Web Studio.</p>
+          <div style="margin-top:17px"><a class="btn btn-primary" href="https://wa.me/212772927914?text=Bonjour%20Hatim%20Web%20Studio%2C%20je%20souhaite%20conna%C3%AEtre%20les%20modalit%C3%A9s%20de%20paiement%20en%20esp%C3%A8ces." target="_blank" rel="noopener">Confirmer les modalités sur WhatsApp ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="apropos">
+      <div class="container about-grid">
+        <div class="about-panel"><div class="big-mark">HWS.</div><p>Le web doit être simple, utile et accessible à chaque entreprise.</p><div class="eyebrow"><span class="dot"></span> Hatim Web Studio</div></div>
+        <div class="about-copy"><div class="kicker">À propos du studio</div><h2>Un partenaire pour votre présence en ligne.</h2><p>Hatim Web Studio accompagne les professionnels qui souhaitent présenter leur activité avec un site web soigné. Chaque projet commence par l'écoute de vos besoins afin de proposer une solution adaptée à votre budget et à vos objectifs.</p><div class="about-points"><div>✦ Échange direct</div><div>✦ Design soigné</div><div>✦ Priorité au mobile</div><div>✦ Devis personnalisé</div></div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Parlons de votre projet</div><h2>Prêt à créer votre site web ?</h2><p>Expliquez-nous votre idée. Nous vous répondrons pour discuter des besoins et du devis.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>Contact direct</h3><p>Le moyen le plus simple pour commencer est de nous envoyer un message WhatsApp.</p>
+            <div class="contact-method"><div class="service-icon">☏</div><div><small>WhatsApp / Téléphone</small><strong>077 292 7914</strong></div></div>
+            <div class="contact-method"><div class="service-icon">⌖</div><div><small>Zone de service</small><strong>Maroc</strong></div></div>
+            <div style="margin-top:25px"><a class="btn btn-primary" style="width:100%" href="https://wa.me/212772927914?text=Bonjour%20Hatim%20Web%20Studio%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener">Écrire sur WhatsApp ↗</a></div>
+          </div>
+          <div class="contact-card"><h3>Demander un devis</h3><p style="margin-bottom:18px">Remplissez les informations et votre demande sera préparée dans WhatsApp.</p>
+            <form id="quoteForm">
+              <div class="form-row"><div><label for="name">Votre nom</label><input id="name" name="name" placeholder="Ex. Sara" required></div><div><label for="business">Votre activité</label><input id="business" name="business" placeholder="Ex. Restaurant" required></div></div>
+              <div class="form-row"><div><label for="city">Votre ville</label><input id="city" name="city" placeholder="Ex. Fès" required></div><div><label for="plan">Formule souhaitée</label><select id="plan" name="plan"><option>Je ne sais pas encore</option><option>Essentiel</option><option>Professionnel</option><option>Sur mesure</option></select></div></div>
+              <div><label for="details">Parlez-nous de votre projet</label><textarea id="details" name="details" placeholder="Quel type de site souhaitez-vous créer ? Quelles pages ou fonctionnalités vous intéressent ?"></textarea></div>
+              <button class="btn btn-primary" type="submit">Envoyer ma demande sur WhatsApp →</button>
+              <p class="form-hint muted">Ce formulaire ouvre WhatsApp avec votre message prérempli. Il n'envoie ni ne stocke vos informations sur ce site. La ville permet de convenir d'un rendez-vous pour le paiement en espèces.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="logo" href="#accueil"><span class="logo-mark">H</span><span>Hatim <span class="gradient-text">Web Studio</span></span></a>
+      <span>© <span id="year"></span> Hatim Web Studio. Tous droits réservés.</span>
+      <div class="footer-links"><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#paiement">Paiement</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/212772927914?text=Bonjour%20Hatim%20Web%20Studio%20!" target="_blank" rel="noopener" aria-label="Contacter Hatim Web Studio sur WhatsApp">✆</a>
+
+  <script>
+    const WHATSAPP_NUMBER = "212772927914";
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(opened));
+      menuBtn.textContent = opened ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll("[data-plan]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("plan").value = button.dataset.plan;
+      });
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const business = document.getElementById("business").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const plan = document.getElementById("plan").value;
+      const details = document.getElementById("details").value.trim();
+      const message = [
+        "Bonjour Hatim Web Studio !",
+        "",
+        "Je souhaite demander un devis pour un site web.",
+        "Nom : " + name,
+        "Activité : " + business,
+        "Ville : " + city,
+        "Formule : " + plan,
+        "Projet : " + (details || "À discuter")
+      ].join("\n");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
